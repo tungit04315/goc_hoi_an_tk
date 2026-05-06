@@ -1,0 +1,2354 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Góc Hội An – TK Cafe & Tea | Hội An giữa lòng Phú Thọ</title>
+  <link rel="shortcut icon" href="logo_goc_hoi_an_tk.png" type="image/x-icon">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,600&family=Dancing+Script:wght@400;600;700&family=Be+Vietnam+Pro:wght@300;400;500;600&family=Cinzel:wght@400;600&display=swap"
+    rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --gold: #C9A84C;
+      --gold-light: #E2C06E;
+      --gold-dark: #A07830;
+      --brown-deep: #1A0F00;
+      --brown-dark: #0D0700;
+      --brown-mid: #2A1800;
+      --brown-warm: #3D2200;
+      --amber: #D4860A;
+      --cream: #F5E6C8;
+      --text-dim: #8A7055;
+      --text-muted: #5C4430;
+      --border-gold: rgba(201, 168, 76, 0.35);
+      --card-bg: rgba(30, 15, 0, 0.85);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--brown-dark);
+      color: var(--cream);
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-weight: 400;
+      overflow-x: hidden;
+    }
+
+    /* ===== SCROLLBAR ===== */
+    ::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--brown-dark);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--gold-dark);
+      border-radius: 3px;
+    }
+
+    /* ===== HEADER ===== */
+    #header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 clamp(16px, 3vw, 48px);
+      height: 62px;
+      background: rgba(10, 5, 0, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-gold);
+    }
+
+    .logo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    .logo-icon {
+      width: 38px;
+      height: 38px;
+      border: 1px solid var(--gold);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle, #2a1500, #0d0700);
+    }
+
+    .logo-text {
+      line-height: 1.1;
+    }
+
+    .logo-text .brand {
+      font-family: 'Cinzel', serif;
+      font-size: 13px;
+      color: var(--gold);
+      letter-spacing: 1px;
+      font-weight: 600;
+    }
+
+    .logo-text .sub {
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 9px;
+      color: var(--text-dim);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: clamp(14px, 2vw, 28px);
+    }
+
+    nav a {
+      font-size: 11.5px;
+      font-weight: 500;
+      letter-spacing: 1.2px;
+      text-decoration: none;
+      color: var(--cream);
+      text-transform: uppercase;
+      transition: color 0.25s;
+      white-space: nowrap;
+    }
+
+    nav a:hover,
+    nav a.active {
+      color: var(--gold);
+    }
+
+    .btn-direction {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--gold);
+      color: #0D0700;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 8px 18px;
+      border-radius: 4px;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.25s, transform 0.2s;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-direction:hover {
+      background: var(--gold-light);
+      transform: translateY(-1px);
+    }
+
+    /* ===== HERO ===== */
+    #hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 0 clamp(20px, 5vw, 72px) clamp(40px, 7vh, 80px);
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background: url('bg_goc_hoi_an_tk.jpeg') center/cover no-repeat;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(135deg, rgba(10, 4, 0, 0.88) 0%, rgba(15, 8, 0, 0.72) 50%, rgba(0, 0, 0, 0.55) 100%);
+    }
+
+    .hero-overlay2 {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 40%;
+      z-index: 1;
+      background: linear-gradient(to top, rgba(10, 4, 0, 1) 0%, transparent 100%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 640px;
+    }
+
+    .hero-script {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(38px, 7vw, 68px);
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: -6px;
+      text-shadow: 0 2px 24px rgba(201, 168, 76, 0.4);
+    }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(54px, 10vw, 110px);
+      font-weight: 900;
+      line-height: 0.88;
+      color: #fff;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      text-shadow: 0 4px 32px rgba(0, 0, 0, 0.8);
+    }
+
+    .hero-script2 {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(22px, 4vw, 40px);
+      color: var(--gold-light);
+      margin-top: 4px;
+      margin-bottom: 16px;
+      text-shadow: 0 2px 16px rgba(201, 168, 76, 0.3);
+    }
+
+    .hero-desc {
+      font-size: clamp(13px, 1.6vw, 16px);
+      color: rgba(245, 230, 200, 0.75);
+      letter-spacing: 0.5px;
+      margin-bottom: 28px;
+      font-weight: 300;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 36px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--gold);
+      color: #0D0700;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 12px 24px;
+      border-radius: 4px;
+      text-decoration: none;
+      transition: all 0.25s;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      background: var(--gold-light);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(201, 168, 76, 0.35);
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      color: var(--cream);
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 11px 24px;
+      border-radius: 4px;
+      text-decoration: none;
+      border: 1px solid rgba(245, 230, 200, 0.45);
+      transition: all 0.25s;
+      cursor: pointer;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      transform: translateY(-2px);
+    }
+
+    .hero-info {
+      display: flex;
+      gap: clamp(20px, 3vw, 40px);
+      flex-wrap: wrap;
+      border-top: 1px solid var(--border-gold);
+      padding-top: 20px;
+    }
+
+    .hero-info-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .hero-info-item svg {
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .hero-info-item p {
+      font-size: 11.5px;
+      color: rgba(245, 230, 200, 0.8);
+      line-height: 1.4;
+    }
+
+    .hero-info-item span {
+      color: var(--gold);
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+    }
+
+    .social-float {
+      position: absolute;
+      right: clamp(12px, 2vw, 28px);
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .social-float a {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(201, 168, 76, 0.12);
+      border: 1px solid var(--border-gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      transition: all 0.25s;
+      text-decoration: none;
+    }
+
+    .social-float a:hover {
+      background: var(--gold);
+      color: #0D0700;
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: clamp(10px, 2vh, 20px);
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      color: var(--gold);
+      opacity: 0.6;
+      animation: bounce 2s ease-in-out infinite;
+    }
+
+    @keyframes bounce {
+
+      0%,
+      100% {
+        transform: translateX(-50%) translateY(0)
+      }
+
+      50% {
+        transform: translateX(-50%) translateY(6px)
+      }
+    }
+
+    /* ===== STATS BAR ===== */
+    #stats {
+      background: #111;
+      border-top: 1px solid var(--border-gold);
+      border-bottom: 1px solid var(--border-gold);
+    }
+
+    .stats-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0;
+    }
+
+    .stat-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 20px clamp(12px, 2vw, 28px);
+      border-right: 1px solid var(--border-gold);
+      transition: background 0.25s;
+    }
+
+    .stat-item:last-child {
+      border-right: none;
+    }
+
+    .stat-item:hover {
+      background: rgba(201, 168, 76, 0.05);
+    }
+
+    .stat-icon {
+      flex-shrink: 0;
+      color: var(--gold);
+    }
+
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(18px, 2.5vw, 26px);
+      font-weight: 700;
+      color: var(--gold-light);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 10px;
+      color: var(--text-dim);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-top: 3px;
+    }
+
+    .stat-sub {
+      font-size: 9.5px;
+      color: var(--text-muted);
+      margin-top: 1px;
+    }
+
+    /* ===== SECTION DIVIDER ===== */
+    .sec-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .sec-divider::before,
+    .sec-divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold-dark));
+    }
+
+    .sec-divider::after {
+      background: linear-gradient(to left, transparent, var(--gold-dark));
+    }
+
+    .sec-title {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(16px, 2.5vw, 22px);
+      letter-spacing: 3px;
+      color: var(--gold);
+      text-align: center;
+    }
+
+    .sec-sub {
+      text-align: center;
+      color: var(--text-dim);
+      font-size: 13px;
+      font-style: italic;
+      margin-top: 4px;
+    }
+
+    /* ===== GALLERY ===== */
+    #gallery {
+      padding: clamp(48px, 7vh, 80px) clamp(16px, 4vw, 60px);
+      background: var(--brown-dark);
+    }
+
+    .gallery-grid {
+      max-width: 1200px;
+      margin: 32px auto 0;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: auto auto;
+      gap: 8px;
+    }
+
+    .gallery-item {
+      position: relative;
+      overflow: hidden;
+      border-radius: 4px;
+      border: 1px solid rgba(201, 168, 76, 0.15);
+      cursor: pointer;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+      display: block;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.05);
+    }
+
+    .gallery-item:hover .gallery-overlay {
+      opacity: 1;
+    }
+
+    .gallery-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(201, 168, 76, 0.15);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .g-tall {
+      grid-row: span 2;
+    }
+
+    .g-h200 {
+      height: 200px;
+    }
+
+    .g-h160 {
+      height: 160px;
+    }
+
+    .gallery-more {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: var(--brown-mid);
+      border: 1px solid var(--border-gold);
+      border-radius: 4px;
+      height: 200px;
+      cursor: pointer;
+      transition: all 0.25s;
+      gap: 8px;
+    }
+
+    .gallery-more:hover {
+      background: rgba(201, 168, 76, 0.1);
+      border-color: var(--gold);
+    }
+
+    .gallery-more span {
+      font-family: 'Cinzel', serif;
+      font-size: 11px;
+      letter-spacing: 2px;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+
+    .gallery-more p {
+      font-size: 9px;
+      color: var(--text-dim);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    /* ===== MENU ===== */
+    #menu {
+      padding: clamp(48px, 7vh, 80px) clamp(16px, 4vw, 60px);
+      background: #0a0500;
+    }
+
+    .menu-header {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .menu-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .menu-heading {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(14px, 2vw, 20px);
+      color: var(--gold);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    .menu-link {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--gold);
+      font-size: 11.5px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: opacity 0.2s;
+    }
+
+    .menu-link:hover {
+      opacity: 0.7;
+    }
+
+    .menu-tabs {
+      max-width: 1200px;
+      margin: 0 auto 24px;
+      display: flex;
+      gap: 0;
+      border-bottom: 1px solid var(--border-gold);
+    }
+
+    .tab-btn {
+      padding: 10px 20px;
+      font-size: 11.5px;
+      font-weight: 500;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      background: none;
+      border: none;
+      cursor: pointer;
+      position: relative;
+      transition: color 0.25s;
+      white-space: nowrap;
+    }
+
+    .tab-btn::after {
+      content: '';
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--gold);
+      transform: scaleX(0);
+      transition: transform 0.25s;
+    }
+
+    .tab-btn.active {
+      color: var(--gold);
+    }
+
+    .tab-btn.active::after,
+    .tab-btn:hover::after {
+      transform: scaleX(1);
+    }
+
+    .tab-btn:hover {
+      color: var(--gold-light);
+    }
+
+    .menu-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+    }
+
+    .menu-card {
+      background: var(--card-bg);
+      border: 1px solid rgba(201, 168, 76, 0.2);
+      border-radius: 8px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: all 0.3s;
+      position: relative;
+    }
+
+    .menu-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--gold);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(201, 168, 76, 0.2);
+    }
+
+    .menu-card-img {
+      position: relative;
+      height: 160px;
+      overflow: hidden;
+    }
+
+    .menu-card-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s;
+    }
+
+    .menu-card:hover .menu-card-img img {
+      transform: scale(1.06);
+    }
+
+    .bestseller {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: var(--amber);
+      color: #fff;
+      font-size: 8.5px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 3px;
+    }
+
+    .menu-card-body {
+      padding: 12px;
+    }
+
+    .menu-card-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--cream);
+      margin-bottom: 4px;
+    }
+
+    .menu-card-price {
+      font-size: 12px;
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    .menu-card-add {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 1px solid var(--border-gold);
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      cursor: pointer;
+      background: rgba(10, 5, 0, 0.6);
+      transition: all 0.2s;
+    }
+
+    .menu-card-add:hover {
+      background: var(--gold);
+      color: #0D0700;
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+    }
+
+    /* ===== STORY ===== */
+    #story {
+      padding: clamp(48px, 7vh, 80px) clamp(16px, 4vw, 60px);
+      background: var(--brown-dark);
+    }
+
+    .story-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1.1fr 1fr;
+      gap: 0;
+      align-items: stretch;
+      border: 1px solid var(--border-gold);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .story-img {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .story-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s;
+    }
+
+    .story-img:hover img {
+      transform: scale(1.04);
+    }
+
+    .story-body {
+      padding: clamp(32px, 4vw, 56px) clamp(24px, 3vw, 44px);
+      background: var(--card-bg);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      border-left: 1px solid var(--border-gold);
+      border-right: 1px solid var(--border-gold);
+    }
+
+    .story-label {
+      font-size: 10px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .story-heading {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(18px, 2.5vw, 28px);
+      color: var(--cream);
+      margin-bottom: 8px;
+    }
+
+    .story-script {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(20px, 3vw, 32px);
+      color: var(--gold-light);
+      margin-bottom: 16px;
+    }
+
+    .story-text {
+      font-size: 13.5px;
+      color: rgba(245, 230, 200, 0.7);
+      line-height: 1.8;
+      margin-bottom: 24px;
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid var(--border-gold);
+      color: var(--gold);
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 10px 22px;
+      border-radius: 4px;
+      text-decoration: none;
+      transition: all 0.25s;
+      cursor: pointer;
+      background: transparent;
+      width: fit-content;
+    }
+
+    .btn-ghost:hover {
+      background: var(--gold);
+      color: #0D0700;
+      transform: translateY(-1px);
+    }
+
+    /* ===== CHECK-IN ===== */
+    #checkin {
+      padding: clamp(48px, 7vh, 80px) clamp(16px, 4vw, 60px);
+      background: #0a0500;
+    }
+
+    .checkin-header {
+      max-width: 1200px;
+      margin: 0 auto 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .checkin-tag {
+      font-size: 12px;
+      color: var(--text-dim);
+      letter-spacing: 1px;
+      margin-top: 4px;
+    }
+
+    .checkin-scroll {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+    }
+
+    .checkin-scroll::-webkit-scrollbar {
+      height: 3px;
+    }
+
+    .checkin-scroll::-webkit-scrollbar-thumb {
+      background: var(--gold-dark);
+    }
+
+    .checkin-photo {
+      flex: 0 0 clamp(120px, 18vw, 200px);
+      height: clamp(160px, 22vw, 260px);
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid var(--border-gold);
+      position: relative;
+      cursor: pointer;
+    }
+
+    .checkin-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s;
+    }
+
+    .checkin-photo:hover img {
+      transform: scale(1.06);
+    }
+
+    .checkin-photo-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(10, 4, 0, 0.6) 0%, transparent 60%);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .checkin-photo:hover .checkin-photo-overlay {
+      opacity: 1;
+    }
+
+    .checkin-arrow {
+      position: absolute;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 36px;
+      height: 36px;
+      background: rgba(201, 168, 76, 0.9);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #0D0700;
+      cursor: pointer;
+      border: none;
+      z-index: 2;
+    }
+
+    /* ===== CONTACT ===== */
+    #contact {
+      padding: clamp(48px, 7vh, 80px) clamp(16px, 4vw, 60px);
+      background: var(--brown-dark);
+    }
+
+    .contact-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: 0;
+      border: 1px solid var(--border-gold);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .contact-left {
+      padding: clamp(32px, 4vw, 56px) clamp(24px, 3vw, 44px);
+      background: var(--card-bg);
+    }
+
+    .contact-left h2 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(18px, 2.5vw, 26px);
+      color: var(--gold);
+      letter-spacing: 2px;
+      margin-bottom: 28px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .contact-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(201, 168, 76, 0.1);
+      border: 1px solid var(--border-gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--gold);
+    }
+
+    .contact-info p {
+      font-size: 14px;
+      color: var(--cream);
+      font-weight: 500;
+    }
+
+    .contact-info span {
+      font-size: 11.5px;
+      color: var(--text-dim);
+    }
+
+    .contact-btns {
+      display: flex;
+      gap: 10px;
+      margin-top: 24px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .contact-socials {
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .contact-socials a {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(201, 168, 76, 0.1);
+      border: 1px solid var(--border-gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      transition: all 0.25s;
+      text-decoration: none;
+    }
+
+    .contact-socials a:hover {
+      background: var(--gold);
+      color: #0D0700;
+    }
+
+    .map-wrap {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .map-wrap iframe {
+      width: 100%;
+      height: 100%;
+      min-height: 400px;
+      border: none;
+      display: block;
+      filter: sepia(0.3) contrast(1.1);
+    }
+
+    /* ===== FAQ ===== */
+    #faq {
+      padding: clamp(48px, 7vh, 80px) clamp(16px, 4vw, 60px);
+      background: #070300;
+    }
+
+    .faq-grid {
+      max-width: 1200px;
+      margin: 32px auto 0;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .faq-item {
+      border: 1px solid var(--border-gold);
+      border-radius: 6px;
+      background: rgba(20, 10, 0, 0.8);
+      overflow: hidden;
+      cursor: pointer;
+      transition: border-color 0.25s;
+    }
+
+    .faq-item:hover {
+      border-color: var(--gold);
+    }
+
+    .faq-item.open {
+      border-color: rgba(201, 168, 76, 0.5);
+    }
+
+    .faq-q {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 18px;
+      gap: 12px;
+    }
+
+    .faq-q span {
+      font-size: 13px;
+      color: var(--cream);
+      font-weight: 500;
+    }
+
+    .faq-toggle {
+      flex-shrink: 0;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 1px solid var(--border-gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      transition: transform 0.3s;
+    }
+
+    .faq-item.open .faq-toggle {
+      transform: rotate(45deg);
+      background: var(--gold);
+      color: #0D0700;
+      border-color: var(--gold);
+    }
+
+    .faq-a {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease;
+    }
+
+    .faq-a-inner {
+      padding: 0 18px 14px;
+      font-size: 12.5px;
+      color: var(--text-dim);
+      line-height: 1.7;
+      border-top: 1px solid var(--border-gold);
+      padding-top: 12px;
+    }
+
+    /* ===== FOOTER ===== */
+    #footer {
+      background: #050200;
+      border-top: 1px solid var(--border-gold);
+    }
+
+    .footer-top {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: clamp(40px, 6vh, 60px) clamp(16px, 4vw, 60px);
+      display: grid;
+      grid-template-columns: 1.3fr 1fr 1fr 1.2fr;
+      gap: clamp(24px, 3vw, 48px);
+    }
+
+    .footer-brand .logo-wrap {
+      margin-bottom: 14px;
+    }
+
+    .footer-brand p {
+      font-size: 12.5px;
+      color: var(--text-dim);
+      line-height: 1.7;
+      margin-bottom: 16px;
+    }
+
+    .footer-col h4 {
+      font-family: 'Cinzel', serif;
+      font-size: 11px;
+      color: var(--gold);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .footer-col a {
+      display: block;
+      font-size: 12.5px;
+      color: var(--text-dim);
+      text-decoration: none;
+      margin-bottom: 8px;
+      transition: color 0.2s;
+    }
+
+    .footer-col a:hover {
+      color: var(--gold);
+    }
+
+    .newsletter-form {
+      display: flex;
+      gap: 0;
+      margin-top: 12px;
+    }
+
+    .newsletter-input {
+      flex: 1;
+      background: rgba(30, 15, 0, 0.8);
+      border: 1px solid var(--border-gold);
+      border-right: none;
+      color: var(--cream);
+      font-size: 12.5px;
+      padding: 10px 14px;
+      border-radius: 4px 0 0 4px;
+      outline: none;
+    }
+
+    .newsletter-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .newsletter-btn {
+      background: var(--gold);
+      color: #0D0700;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 0 4px 4px 0;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .newsletter-btn:hover {
+      background: var(--gold-light);
+    }
+
+    .fanpage-img {
+      width: 100%;
+      border-radius: 6px;
+      border: 1px solid var(--border-gold);
+      overflow: hidden;
+      margin-top: 8px;
+    }
+
+    .fanpage-img img {
+      width: 100%;
+      display: block;
+    }
+
+    .fanpage-btns {
+      display: flex;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .fanpage-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 12px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .fanpage-btn.like {
+      background: #1877F2;
+      color: #fff;
+    }
+
+    .fanpage-btn.follow {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--cream);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid var(--border-gold);
+      padding: 16px clamp(16px, 4vw, 60px);
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    /* ===== BACK TO TOP ===== */
+    #btt {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 999;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--gold);
+      color: #0D0700;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.3s;
+      box-shadow: 0 4px 16px rgba(201, 168, 76, 0.4);
+    }
+
+    #btt.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    #btt:hover {
+      background: var(--gold-light);
+      transform: translateY(-2px);
+    }
+
+    /* ===== ANIMATIONS ===== */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(24px)
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0)
+      }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media(max-width:1024px) {
+      .stats-inner {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .stat-item:nth-child(3) {
+        border-right: none;
+      }
+
+      .tab-panel.active {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .story-inner {
+        grid-template-columns: 1fr 1.3fr;
+      }
+
+      .story-img:last-child {
+        display: none;
+      }
+
+      .footer-top {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media(max-width:768px) {
+      nav {
+        display: none;
+      }
+
+      #header {
+        padding: 0 16px;
+      }
+
+      .stats-inner {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .stat-item:nth-child(2) {
+        border-right: none;
+      }
+
+      .stat-item:nth-child(4) {
+        border-right: none;
+      }
+
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .g-tall {
+        grid-row: span 1;
+      }
+
+      .tab-panel.active {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .story-inner {
+        grid-template-columns: 1fr;
+      }
+
+      .story-img:first-child {
+        height: 240px;
+      }
+
+      .contact-inner {
+        grid-template-columns: 1fr;
+      }
+
+      .map-wrap iframe {
+        min-height: 280px;
+      }
+
+      .faq-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-top {
+        grid-template-columns: 1fr;
+      }
+
+      .menu-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .menu-tabs {
+        overflow-x: auto;
+      }
+
+      .menu-tabs::-webkit-scrollbar {
+        display: none;
+      }
+    }
+
+    @media(max-width:480px) {
+      .stats-inner {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .tab-panel.active {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .hero-btns {
+        flex-direction: column;
+      }
+
+      .hero-info {
+        gap: 12px;
+      }
+    }
+
+    /* ===== GOLD DECO ===== */
+    .gold-deco {
+      color: var(--gold);
+      font-size: 18px;
+    }
+
+    .section-wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header id="header">
+    <a href="#" class="logo-wrap">
+      <div class="logo-icon">
+        <!-- <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+        <path d="M12 3C8 3 5 7 5 11c0 5 7 10 7 10s7-5 7-10c0-4-3-8-7-8z" stroke="#C9A84C" stroke-width="1.5" fill="none"/>
+        <circle cx="12" cy="11" r="2.5" fill="#C9A84C"/>
+      </svg> -->
+        <img src="logo_goc_hoi_an_tk.png" alt="">
+      </div>
+      <div class="logo-text">
+        <div class="brand">GÓC HỘI AN</div>
+        <div class="sub">TK cafe &amp; tea</div>
+      </div>
+    </a>
+    <nav>
+      <a href="#" class="active">Trang Chủ</a>
+      <a href="#story">Giới Thiệu</a>
+      <a href="#menu">Menu</a>
+      <a href="#gallery">Không Gian</a>
+      <a href="#checkin">Check-In</a>
+      <a href="#faq">Tin Tức</a>
+      <a href="#contact">Liên Hệ</a>
+    </nav>
+    <a href="https://maps.app.goo.gl/5sPDzNwagM5otCcq6" target="_blank" class="btn-direction">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+        <path
+          d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" />
+      </svg>
+      Chỉ Đường
+    </a>
+  </header>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-overlay2"></div>
+    <div class="social-float">
+      <a href="https://www.facebook.com/profile.php?id=100070021178378#" aria-label="Facebook">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+        </svg>
+      </a>
+      <a href="https://www.tiktok.com/@anngoncung.ngoc/video/7578495382192196885" aria-label="TikTok">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+          <path
+            d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.77 1.52V6.75a4.85 4.85 0 01-1-.06z" />
+        </svg>
+      </a>
+      <a href="#" aria-label="Instagram">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+          <circle cx="12" cy="12" r="4" />
+          <circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none" />
+        </svg>
+      </a>
+    </div>
+    <div class="hero-content">
+      <div class="hero-script">Góc</div>
+      <h1 class="hero-title">HỘI AN</h1>
+      <div class="hero-script2">giữa lòng Phú Thọ</div>
+      <p class="hero-desc">Cafe – Trà – Không gian chill đậm chất phố cổ</p>
+      <div class="hero-btns">
+        <a href="#menu" class="btn-primary">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2" />
+            <rect x="9" y="3" width="6" height="4" rx="1" />
+          </svg>
+          Xem Menu
+        </a>
+        <a href="#contact" class="btn-outline">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" />
+          </svg>
+          Chỉ Đường Ngay
+        </a>
+      </div>
+      <div class="hero-info">
+        <div class="hero-info-item">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="#C9A84C">
+            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" />
+          </svg>
+          <div>
+            <span>Địa chỉ</span>
+            <p>175 Phố Tân Lập,<br>Phú Thọ</p>
+          </div>
+        </div>
+        <div class="hero-info-item">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="2">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M12 6v6l4 2" />
+          </svg>
+          <div>
+            <span>Giờ mở cửa</span>
+            <p>07:00 – 23:00<br>(Tất cả các ngày)</p>
+          </div>
+        </div>
+        <div class="hero-info-item">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="#C9A84C">
+            <path
+              d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" />
+          </svg>
+          <div>
+            <span>Điện thoại</span>
+            <p>0941 685 189<br>(Gọi ngay cho chúng tôi)</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-hint" onclick="document.getElementById('gallery').scrollIntoView({behavior:'smooth'})"
+      style="cursor:pointer;">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="12" r="10" />
+        <path d="M12 8v8M8 12l4 4 4-4" />
+      </svg>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section id="stats">
+    <div class="stats-inner">
+      <div class="stat-item">
+        <div class="stat-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="#C9A84C">
+            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+          </svg>
+        </div>
+        <div>
+          <div class="stat-num">5.0</div>
+          <div class="stat-label">Đánh Giá Google</div>
+          <div class="stat-sub">(29+ đánh giá)</div>
+        </div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="1.5">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+            <circle cx="9" cy="7" r="4" />
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+            <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+          </svg>
+        </div>
+        <div>
+          <div class="stat-num">1000+</div>
+          <div class="stat-label">Lượt Check-In</div>
+          <div class="stat-sub">trên mạng xã hội</div>
+        </div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="1.5">
+            <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2" />
+            <rect x="9" y="3" width="6" height="4" rx="1" />
+            <path d="M9 12h6M9 16h4" />
+          </svg>
+        </div>
+        <div>
+          <div class="stat-num">Menu Đa Dạng</div>
+          <div class="stat-label">Cafe, Trà, Trà sữa</div>
+          <div class="stat-sub">và nhiều món ngon</div>
+        </div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="1.5">
+            <path d="M5 12.55a11 11 0 0 1 14.08 0" />
+            <path d="M1.42 9a16 16 0 0 1 21.16 0" />
+            <path d="M8.53 16.11a6 6 0 0 1 6.95 0" />
+            <circle cx="12" cy="20" r="1" fill="#C9A84C" />
+          </svg>
+        </div>
+        <div>
+          <div class="stat-num">Không Gian Chill</div>
+          <div class="stat-label">Wifi mạnh, ổ cắm</div>
+          <div class="stat-sub">ngồi lâu thoải mái</div>
+        </div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="1.5">
+            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+            <circle cx="12" cy="13" r="4" />
+          </svg>
+        </div>
+        <div>
+          <div class="stat-num">Check-In Cực Đẹp</div>
+          <div class="stat-label">Lên hình xinh lung linh</div>
+          <div class="stat-sub">mọi góc quán</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery" class="reveal">
+    <div class="sec-divider"><span class="sec-title">✦ KHÔNG GIAN ĐẬM CHẤT HỘI AN ✦</span></div>
+    <p class="sec-sub">Mỗi góc nhỏ là một bức thuốc phim đẹp</p>
+    <div class="gallery-grid">
+      <div class="gallery-item g-tall" style="height:408px;">
+        <img src="khonggian_hoian1.png" alt="Không gian 1"
+          loading="lazy">
+        <div class="gallery-overlay"></div>
+      </div>
+      <div class="gallery-item g-h200">
+        <img src="khonggian_hoian4.png" alt="Không gian 2"
+          loading="lazy">
+        <div class="gallery-overlay"></div>
+      </div>
+      <div class="gallery-item g-h200">
+        <img src="khonggian_hoian2.png" alt="Không gian 3"
+          loading="lazy">
+        <div class="gallery-overlay"></div>
+      </div>
+      <div class="gallery-item g-h200">
+        <img src="khonggian_hoian3.png" alt="Không gian 4"
+          loading="lazy">
+        <div class="gallery-overlay"></div>
+      </div>
+      <div class="gallery-more">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="1.5">
+          <rect x="3" y="3" width="18" height="18" rx="2" />
+          <path d="M9 3v18M15 3v18M3 9h18M3 15h18" />
+        </svg>
+        <span>XEM THÊM</span>
+        <p>KHÔNG GIAN</p>
+        <div
+          style="width:24px;height:24px;border:1px solid var(--border-gold);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--gold);margin-top:4px;">
+          +</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section id="menu" class="reveal">
+    <div class="menu-header">
+      <div class="menu-title-wrap">
+        <span class="gold-deco">✦</span>
+        <span class="menu-heading">MENU ĐƯỢC YÊU THÍCH</span>
+        <span class="gold-deco">✦</span>
+      </div>
+      <a href="#" class="menu-link">
+        XEM FULL MENU
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10" />
+          <path d="M12 8l4 4-4 4M8 12h8" />
+        </svg>
+      </a>
+    </div>
+    <div class="menu-tabs">
+      <button class="tab-btn active" data-tab="cafe">Cafe</button>
+      <button class="tab-btn" data-tab="tra">Trà</button>
+      <button class="tab-btn" data-tab="trasua">Trà Sữa</button>
+      <button class="tab-btn" data-tab="signature">Signature</button>
+      <button class="tab-btn" data-tab="banh">Bánh Ngọt</button>
+    </div>
+
+    <!-- CAFE -->
+    <div class="tab-panel active" id="tab-cafe" style="max-width:1200px;margin:0 auto;">
+      <div class="menu-card">
+        <div class="menu-card-img">
+          <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=400&q=80" alt="Cà phê Hội An">
+          <div class="bestseller">Best Seller</div>
+        </div>
+        <div class="menu-card-body">
+          <div class="menu-card-name">Cà phê Hội An</div>
+          <div class="menu-card-price">45.000đ</div>
+        </div>
+        <div class="menu-card-add">+</div>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-img">
+          <img src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=400&q=80" alt="Trà Lài Hội An">
+        </div>
+        <div class="menu-card-body">
+          <div class="menu-card-name">Trà Lài Hội An</div>
+          <div class="menu-card-price">39.000đ</div>
+        </div>
+        <div class="menu-card-add">+</div>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-img">
+          <img src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=400&q=80" alt="Trà sữa TK">
+        </div>
+        <div class="menu-card-body">
+          <div class="menu-card-name">Trà sữa TK</div>
+          <div class="menu-card-price">45.000đ</div>
+        </div>
+        <div class="menu-card-add">+</div>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-img">
+          <img src="https://images.unsplash.com/photo-1515823064-d6e0c04616a7?w=400&q=80" alt="Matcha Latte">
+        </div>
+        <div class="menu-card-body">
+          <div class="menu-card-name">Matcha Latte</div>
+          <div class="menu-card-price">55.000đ</div>
+        </div>
+        <div class="menu-card-add">+</div>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-img">
+          <img src="https://images.unsplash.com/photo-1544145945-f90425340c7e?w=400&q=80" alt="Trà Đào Cam Sả">
+        </div>
+        <div class="menu-card-body">
+          <div class="menu-card-name">Trà Đào Cam Sả</div>
+          <div class="menu-card-price">49.000đ</div>
+        </div>
+        <div class="menu-card-add">+</div>
+      </div>
+    </div>
+
+    <!-- TRÀ -->
+    <div class="tab-panel" id="tab-tra" style="max-width:1200px;margin:0 auto;">
+      <div class="menu-card">
+        <div class="menu-card-img"><img src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=400&q=80"
+            alt="Trà Lài"></div>
+        <div class="menu-card-body">
+          <div class="menu-card-name">Trà Lài Thượng Hạng</div>
+          <div class="menu-card-price">35.000đ</div>
+        </div>
+        <div class="menu-card-add">+</div>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-img"><img src="https://images.unsplash.com/photo-1587080413959-06b859fb107d?w=400&q=80"
+            alt="Trà Ôlong"></div>
+        <div class="menu-card-body">
+          <div class="menu-card-name">Trà Ôlong Sữa</div>
+          <div class="menu-card-price">45.000đ</div>
+        </div>
+        <div class="menu-card-add">+</div>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-img"><img src="https://images.unsplash.com/photo-1544145945-f90425340c7e?w=400&q=80"
+            alt="Trà Đào"></div>
+        <div class="menu-card-body">
+          <div class="menu-card-name">Trà Đào Mứt</div>
+          <div class="menu-card-price">42.000đ</div>
+        </div>
+        <div class="menu-card-add">+</div>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-img"><img src="https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?w=400&q=80"
+            alt="Trà Hoa Cúc"></div>
+        <div class="menu-card-body">
+          <div class="menu-card-name">Trà Hoa Cúc Mật Ong</div>
+          <div class="menu-card-price">38.000đ</div>
+        </div>
+        <div class="menu-card-add">+</div>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-img"><img src="https://images.unsplash.com/photo-1515823064-d6e0c04616a7?w=400&q=80"
+            alt="Trà Xanh"></div>
+        <div class="menu-card-body">
+          <div class="menu-card-name">Trà Xanh Matcha</div>
+          <div class="menu-card-price">48.000đ</div>
+        </div>
+        <div class="menu-card-add">+</div>
+      </div>
+    </div>
+
+    <!-- TRÀ SỮA -->
+    <div class="tab-panel" id="tab-trasua" style="max-width:1200px;margin:0 auto;">
+      <div class="menu-card">
+        <div class="menu-card-img"><img src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=400&q=80"
+            alt="Trà Sữa TK">
+          <div class="bestseller">Best Seller</div>
+        </div>
+        <div class="menu-card-body">
+          <div class="menu-card-name">Trà Sữa TK Đặc Biệt</div>
+          <div class="menu-card-price">45.000đ</div>
+        </div>
+        <div class="menu-card-add">+</div>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-img"><img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&q=80"
+            alt="Trà Sữa Taro"></div>
+        <div class="menu-card-body">
+          <div class="menu-card-name">Trà Sữa Taro</div>
+          <div class="menu-card-price">48.000đ</div>
+        </div>
+        <div class="menu-card-add">+</div>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-img"><img src="https://images.unsplash.com/photo-1587080413959-06b859fb107d?w=400&q=80"
+            alt="Trà Sữa Matcha"></div>
+        <div class="menu-card-body">
+          <div class="menu-card-name">Trà Sữa Matcha Đá Xay</div>
+          <div class="menu-card-price">52.000đ</div>
+        </div>
+        <div class="menu-card-add">+</div>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-img"><img src="https://images.unsplash.com/photo-1544145945-f90425340c7e?w=400&q=80"
+            alt="Trà Sữa Đào"></div>
+        <div class="menu-card-body">
+          <div class="menu-card-name">Trà Sữa Đào Sảnh</div>
+          <div class="menu-card-price">50.000đ</div>
+        </div>
+        <div class="menu-card-add">+</div>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-img"><img src="https://images.unsplash.com/photo-1515823064-d6e0c04616a7?w=400&q=80"
+            alt="Trà Sữa Nâu"></div>
+        <div class="menu-card-body">
+          <div class="menu-card-name">Trà Sữa Nâu Đường</div>
+          <div class="menu-card-price">49.000đ</div>
+        </div>
+        <div class="menu-card-add">+</div>
+      </div>
+    </div>
+
+    <!-- SIGNATURE -->
+    <div class="tab-panel" id="tab-signature" style="max-width:1200px;margin:0 auto;">
+      <div class="menu-card">
+        <div class="menu-card-img"><img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=400&q=80"
+            alt="Signature 1">
+          <div class="bestseller">Signature</div>
+        </div>
+        <div class="menu-card-body">
+          <div class="menu-card-name">Cà Phê Cổ Phố</div>
+          <div class="menu-card-price">65.000đ</div>
+        </div>
+        <div class="menu-card-add">+</div>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-img"><img src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=400&q=80"
+            alt="Signature 2"></div>
+        <div class="menu-card-body">
+          <div class="menu-card-name">Hội An Iced Blend</div>
+          <div class="menu-card-price">69.000đ</div>
+        </div>
+        <div class="menu-card-add">+</div>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-img"><img src="https://images.unsplash.com/photo-1515823064-d6e0c04616a7?w=400&q=80"
+            alt="Signature 3"></div>
+        <div class="menu-card-body">
+          <div class="menu-card-name">TK Gold Matcha</div>
+          <div class="menu-card-price">72.000đ</div>
+        </div>
+        <div class="menu-card-add">+</div>
+      </div>
+    </div>
+
+    <!-- BÁNH -->
+    <div class="tab-panel" id="tab-banh" style="max-width:1200px;margin:0 auto;">
+      <div class="menu-card">
+        <div class="menu-card-img"><img src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=400&q=80"
+            alt="Bánh 1"></div>
+        <div class="menu-card-body">
+          <div class="menu-card-name">Bánh Flan Trà Xanh</div>
+          <div class="menu-card-price">32.000đ</div>
+        </div>
+        <div class="menu-card-add">+</div>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-img"><img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?w=400&q=80"
+            alt="Bánh 2"></div>
+        <div class="menu-card-body">
+          <div class="menu-card-name">Bánh Tiramisu Hội An</div>
+          <div class="menu-card-price">45.000đ</div>
+        </div>
+        <div class="menu-card-add">+</div>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-img"><img src="https://images.unsplash.com/photo-1534432182912-63863115e106?w=400&q=80"
+            alt="Bánh 3"></div>
+        <div class="menu-card-body">
+          <div class="menu-card-name">Croissant Bơ Ngàn Lớp</div>
+          <div class="menu-card-price">38.000đ</div>
+        </div>
+        <div class="menu-card-add">+</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STORY -->
+  <section id="story" class="reveal">
+    <div class="story-inner">
+      <div class="story-img">
+        <img src="z7796855872177_f88e960f5373eb24c6d1b8bd3562aa70.jpg" alt="Câu chuyện 1">
+      </div>
+      <div class="story-body">
+        <p class="story-label">✦ Thương Hiệu ✦</p>
+        <h2 class="story-heading">CÂU CHUYỆN GÓC HỘI AN</h2>
+        <div class="story-script">Hội An giữa lòng Phú Thọ</div>
+        <p class="story-text">Không cần đi xa, bạn vẫn có thể cảm nhận trọn vẹn vẻ đẹp của phố cổ Hội An ngay tại Phú
+          Thọ. Từ ánh đèn lồng ấm áp, đến từng góc nhỏ bình yên – tất cả tạo nên một Góc Hội An mộc mạc, gần gũi và đầy
+          cảm xúc. Một nơi để bạn dừng lại, thở sâu và tận hưởng khoảnh khắc hiện tại.</p>
+        <a href="#" class="btn-ghost">
+          TÌM HIỂU THÊM
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M5 12h14M12 5l7 7-7 7" />
+          </svg>
+        </a>
+      </div>
+      <div class="story-img">
+        <img src="z7796855881923_d1ff17ffa5603818aab0b9b196c21605.jpg" alt="Câu chuyện 2">
+      </div>
+    </div>
+  </section>
+
+  <!-- CHECK-IN -->
+  <section id="checkin" class="reveal">
+    <div class="checkin-header">
+      <div>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span class="gold-deco">✦</span>
+          <span
+            style="font-family:'Cinzel',serif;font-size:clamp(14px,2vw,20px);color:var(--gold);letter-spacing:3px;text-transform:uppercase;">CHECK-IN
+            GÓC HỘI AN</span>
+          <span class="gold-deco">✦</span>
+        </div>
+        <p class="checkin-tag">#CheckinGocHoiAn</p>
+      </div>
+      <a href="#" class="menu-link">
+        XEM THÊM ẢNH KHÁCH HÀNG
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M5 12h14M12 5l7 7-7 7" />
+        </svg>
+      </a>
+    </div>
+    <div style="position:relative;max-width:1200px;margin:0 auto;">
+      <div class="checkin-scroll" id="checkinScroll">
+        <div class="checkin-photo">
+          <img src="goc_hoi_an_tk1.png" alt="Check-in 1">
+          <div class="checkin-photo-overlay"></div>
+        </div>
+        <div class="checkin-photo">
+          <img src="goc_hoi_an_tk5.png" alt="Check-in 2">
+          <div class="checkin-photo-overlay"></div>
+        </div>
+        <div class="checkin-photo">
+          <img src="goc_hoi_an_tk7.jpg" alt="Check-in 3">
+          <div class="checkin-photo-overlay"></div>
+        </div>
+        <div class="checkin-photo">
+          <img src="goc_hoi_an_tk8.jpg" alt="Check-in 4">
+          <div class="checkin-photo-overlay"></div>
+        </div>
+        <div class="checkin-photo">
+          <img src="z7796844023815_a3cac73bc50e34a5479099f0a770796f.jpg" alt="Check-in 5">
+          <div class="checkin-photo-overlay"></div>
+        </div>
+        <div class="checkin-photo">
+          <img src="z7796855855277_ebfc4124d774aaa8b181ced9813450b3.jpg" alt="Check-in 6">
+          <div class="checkin-photo-overlay"></div>
+        </div>
+        <div class="checkin-photo">
+          <img src="z7796855856167_8ac0fe2f71a93bf624617ccdf025e154.jpg" alt="Check-in 7">
+          <div class="checkin-photo-overlay"></div>
+        </div>
+      </div>
+      <button class="checkin-arrow"
+        onclick="document.getElementById('checkinScroll').scrollBy({left:220,behavior:'smooth'})">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path d="M9 18l6-6-6-6" />
+        </svg>
+      </button>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="reveal">
+    <div class="contact-inner">
+      <div class="contact-left">
+        <div class="sec-divider" style="justify-content:flex-start;margin-bottom:20px;">
+          <span
+            style="font-family:'Cinzel',serif;font-size:clamp(14px,2vw,20px);color:var(--gold);letter-spacing:3px;text-transform:uppercase;">✦
+            LIÊN HỆ &amp; CHỈ ĐƯỜNG ✦</span>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" />
+            </svg>
+          </div>
+          <div class="contact-info">
+            <p>175 Phố Tân Lập, Phú Thọ</p><span>Địa chỉ</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" />
+            </svg>
+          </div>
+          <div class="contact-info">
+            <p>0941 685 189</p><span>Điện thoại</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M12 6v6l4 2" />
+            </svg>
+          </div>
+          <div class="contact-info">
+            <p>07:00 – 23:00</p><span>Tất cả các ngày</span>
+          </div>
+        </div>
+        <div class="contact-btns">
+          <a href="tel:0941685189" class="btn-primary" style="font-size:11.5px;padding:10px 20px;">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" />
+            </svg>
+            Gọi Ngay
+          </a>
+          <a href="https://maps.app.goo.gl/5sPDzNwagM5otCcq6" target="_blank" class="btn-ghost"
+            style="font-size:11.5px;padding:9px 20px;">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" />
+            </svg>
+            Chỉ Đường
+          </a>
+        </div>
+        <div class="contact-socials">
+          <a href="https://www.facebook.com/profile.php?id=100070021178378#" aria-label="Facebook">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+            </svg>
+          </a>
+          <a href="https://www.tiktok.com/@anngoncung.ngoc/video/7578495382192196885" aria-label="TikTok">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.77 1.52V6.75a4.85 4.85 0 01-1-.06z" />
+            </svg>
+          </a>
+          <a href="#" aria-label="Instagram">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="2" y="2" width="20" height="20" rx="5" />
+              <circle cx="12" cy="12" r="4" />
+              <circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none" />
+            </svg>
+          </a>
+          <a href="#" aria-label="YouTube">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.97C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 0 0-1.95 1.96A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.57A2.78 2.78 0 0 0 3.41 19.6C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.95A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z" />
+              <polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="#0D0700" />
+            </svg>
+          </a>
+        </div>
+      </div>
+      <div class="map-wrap">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d7371.316171532208!2d105.208796!3d21.4025398!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31349b522b59e29f%3A0xdb1d140ae084f234!2zR8OzYyBo4buZaSBhbiBUSyBjYWZlICYgdGVh!5e1!3m2!1svi!2s!4v1778051252454!5m2!1svi!2s"
+          width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="reveal">
+    <div class="sec-divider"><span class="sec-title">✦ CÂU HỎI THƯỜNG GẶP ✦</span></div>
+    <div class="faq-grid">
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q"><span>Quán mở cửa mấy giờ?</span>
+          <div class="faq-toggle">+</div>
+        </div>
+        <div class="faq-a">
+          <div class="faq-a-inner">Quán mở cửa từ 07:00 đến 23:00, tất cả các ngày trong tuần kể cả lễ và Tết.</div>
+        </div>
+      </div>
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q"><span>Quán có chỗ check-in không?</span>
+          <div class="faq-toggle">+</div>
+        </div>
+        <div class="faq-a">
+          <div class="faq-a-inner">Có! Quán có rất nhiều góc check-in đẹp với đèn lồng, hoa và không gian phong cách Hội
+            An cổ kính.</div>
+        </div>
+      </div>
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q"><span>Có đặt bàn trước được không?</span>
+          <div class="faq-toggle">+</div>
+        </div>
+        <div class="faq-a">
+          <div class="faq-a-inner">Được, bạn có thể đặt bàn trước qua điện thoại 0941 685 189 hoặc nhắn tin qua fanpage
+            của quán.</div>
+        </div>
+      </div>
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q"><span>Quán đặt trước không?</span>
+          <div class="faq-toggle">+</div>
+        </div>
+        <div class="faq-a">
+          <div class="faq-a-inner">Quán nhận đặt trước, đặc biệt cho các dịp sinh nhật, họp lớp hoặc nhóm đông người.
+            Vui lòng liên hệ trước ít nhất 24 giờ.</div>
+        </div>
+      </div>
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q"><span>Quán có chỗ check-in không?</span>
+          <div class="faq-toggle">+</div>
+        </div>
+        <div class="faq-a">
+          <div class="faq-a-inner">Quán có rất nhiều góc sống ảo đẹp, được thiết kế theo phong cách phố cổ Hội An với
+            ánh đèn ấm áp.</div>
+        </div>
+      </div>
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q"><span>Quán có phục vụ món chay không?</span>
+          <div class="faq-toggle">+</div>
+        </div>
+        <div class="faq-a">
+          <div class="faq-a-inner">Quán có một số món đồ uống và bánh phù hợp với người ăn chay. Vui lòng hỏi nhân viên
+            để được tư vấn.</div>
+        </div>
+      </div>
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q"><span>Có wifi và ổ cắm không?</span>
+          <div class="faq-toggle">+</div>
+        </div>
+        <div class="faq-a">
+          <div class="faq-a-inner">Có! Quán có wifi tốc độ cao miễn phí và nhiều ổ cắm điện phục vụ khách ngồi làm việc,
+            học bài.</div>
+        </div>
+      </div>
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q"><span>Quán có chỗ để xe không?</span>
+          <div class="faq-toggle">+</div>
+        </div>
+        <div class="faq-a">
+          <div class="faq-a-inner">Quán có bãi giữ xe máy rộng rãi ngay gần cửa. Ô tô có thể đỗ tại khu vực xung quanh
+            phố Tân Lập.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="footer">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="logo-wrap" style="display:flex;align-items:center;gap:10px;margin-bottom:14px;">
+          <div class="logo-icon">
+            <!-- <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M12 3C8 3 5 7 5 11c0 5 7 10 7 10s7-5 7-10c0-4-3-8-7-8z" stroke="#C9A84C" stroke-width="1.5" fill="none"/>
+            <circle cx="12" cy="11" r="2.5" fill="#C9A84C"/>
+          </svg> -->
+            <img src="logo_goc_hoi_an_tk.png" alt="">
+          </div>
+          <div class="logo-text">
+            <div class="brand">GÓC HỘI AN</div>
+            <div class="sub">TK cafe &amp; tea</div>
+          </div>
+        </div>
+        <p>Hội An giữa lòng Phú Thọ<br>Cafe – Trà – Không gian chill đậm chất phố cổ</p>
+        <p>Thưởng một tách trà, nhâm nhi ly cà phê, ngồi lặng yên và cảm nhận nhịp sống chậm rãi – như đang lạc bước
+          giữa Hội An thu nhỏ.
+
+        <br>  Cafe & Tea mang hơi thở Hội An
+          – Không gian chill đậm chất phố cổ
+          – Góc check-in ấm áp, đầy cảm xúc
+          – Hương vị tinh tế, gần gũi</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <a href="#">Trang chủ</a>
+        <a href="#story">Giới thiệu</a>
+        <a href="#menu">Menu</a>
+        <a href="#gallery">Không gian</a>
+        <a href="#checkin">Check-in</a>
+        <a href="#faq">Tin tức</a>
+        <a href="#contact">Liên hệ</a>
+      </div>
+      <div class="footer-col">
+        <h4>Fanpage</h4>
+        <div class="fanpage-img">
+          <img src="fanpage_goc_hoi_an_tk.png" alt="Fanpage">
+        </div>
+        <p style="font-size:12px;color:var(--text-dim);margin-top:8px;">Góc Hội An TK Cafe &amp; Tea</p>
+        <div class="fanpage-btns">
+          <a href="https://www.facebook.com/profile.php?id=100070021178378#" class="fanpage-btn like">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3H14z" />
+              <path d="M7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3" />
+            </svg>
+            Đã thích
+          </a>
+          <a href="https://www.facebook.com/profile.php?id=100070021178378#" class="fanpage-btn follow">
+            ✦ Nhận tin
+          </a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Nhận Ưu Đãi Mới Nhất</h4>
+        <p style="font-size:12.5px;color:var(--text-dim);margin-bottom:12px;">Đăng ký email tin để không bỏ lỡ ưu đãi và
+          sự kiện hấp dẫn của quán nhé!</p>
+        <div class="newsletter-form">
+          <input type="email" class="newsletter-input" placeholder="Nhập email của bạn...">
+          <button class="newsletter-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M5 12h14M12 5l7 7-7 7" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2026 Góc Hội An TK Cafe &amp; Tea. All rights reserved. Design by Quoc Tung 0776.114.101
+    </div>
+  </footer>
+
+  <!-- BACK TO TOP -->
+  <button id="btt" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Lên đầu trang">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+      <path d="M18 15l-6-6-6 6" />
+    </svg>
+  </button>
+
+  <script>
+    // ===== MENU TABS =====
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const tab = btn.dataset.tab;
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        const panel = document.getElementById('tab-' + tab);
+        if (panel) panel.classList.add('active');
+      });
+    });
+
+    // ===== FAQ ACCORDION =====
+    function toggleFaq(item) {
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => {
+        i.classList.remove('open');
+        i.querySelector('.faq-a').style.maxHeight = '0';
+      });
+      if (!isOpen) {
+        item.classList.add('open');
+        const a = item.querySelector('.faq-a');
+        a.style.maxHeight = a.scrollHeight + 'px';
+      }
+    }
+
+    // ===== SCROLL REVEAL =====
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    // ===== BACK TO TOP =====
+    const btt = document.getElementById('btt');
+    window.addEventListener('scroll', () => {
+      btt.classList.toggle('show', window.scrollY > 400);
+    });
+
+    // ===== HEADER NAV ACTIVE =====
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('nav a');
+    window.addEventListener('scroll', () => {
+      let cur = '';
+      sections.forEach(sec => {
+        if (window.scrollY >= sec.offsetTop - 100) cur = sec.id;
+      });
+      navLinks.forEach(link => {
+        link.classList.toggle('active', link.getAttribute('href') === '#' + cur || (cur === '' && link.getAttribute('href') === '#'));
+      });
+    });
+  </script>
+</body>
+
+</html>
